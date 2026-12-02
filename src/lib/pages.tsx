@@ -1,0 +1,81 @@
+/**
+ * Фабрики страниц. Файлы роутов в app/(ru) и app/(en) — тонкие обёртки
+ * над этими функциями, вся логика и разметка — здесь.
+ */
+import { notFound } from "next/navigation";
+import { getSection, type SectionId } from "@/config/sections";
+import { cases, getCase } from "@/config/cases";
+import { localizePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { breadcrumbJsonLd, caseJsonLd, caseMetadata, sectionMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { OnePage } from "@/components/OnePage";
+
+type SlugParams = { params: Promise<{ slug: string }> };
+
+/** Роут секции одностраничника: /work/, /en/work/ … */
+export function sectionPage(locale: Locale, id: SectionId) {
+  const t = getDictionary(locale);
+  const section = getSection(id);
+
+  function Page() {
+    return (
+      <>
+        {id !== "home" && (
+          <JsonLd
+            data={breadcrumbJsonLd([
+              { name: t.ui.breadcrumbHome, path: localizePath(locale, "/") },
+              { name: t.sections[id].title, path: localizePath(locale, section.path) },
+            ])}
+          />
+        )}
+        <OnePage locale={locale} active={id} />
+      </>
+    );
+  }
+
+  return { metadata: sectionMetadata(locale, id), Page };
+}
+
+/** Страница кейса: /work/<slug>/, /en/work/<slug>/ */
+export function casePage(locale: Locale) {
+  const t = getDictionary(locale);
+
+  const generateStaticParams = () => cases.map((c) => ({ slug: c.slug }));
+
+  async function generateMetadata({ params }: SlugParams) {
+    const c = getCase((await params).slug);
+    return c ? caseMetadata(locale, c) : {};
+  }
+
+  async function Page({ params }: SlugParams) {
+    const c = getCase((await params).slug);
+    if (!c) notFound();
+    const path = localizePath(locale, `/work/${c.slug}/`);
+
+    return (
+      <main className="case">
+        <JsonLd data={caseJsonLd(locale, c)} />
+        <JsonLd
+          data={breadcrumbJsonLd([
+            { name: t.ui.breadcrumbHome, path: localizePath(locale, "/") },
+            { name: t.ui.breadcrumbWork, path: localizePath(locale, "/work/") },
+            { name: `${c.artist} — ${c.title}`, path },
+          ])}
+        />
+        <article>
+          <header>
+            <p className="case__meta">
+              {c.artist} · {c.year}
+            </p>
+            <h1 className="case__title">{c.title}</h1>
+            <p className="case__meta">{c.roles[locale].join(" / ")}</p>
+          </header>
+          {/* TODO: видео, история кейса, кредиты */}
+        </article>
+      </main>
+    );
+  }
+
+  return { generateStaticParams, generateMetadata, Page };
+}

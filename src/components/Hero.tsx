@@ -1,0 +1,73 @@
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { HeroScroll } from "./HeroScroll";
+import { HeroWarp } from "./HeroWarp";
+
+/**
+ * Первый экран.
+ * 1. Чёрный экран с манифестом (Playfair, узкий, заглавные).
+ *    Появляется через WebGL-«варп» (HeroWarp → React Bits Warp Text), HTML-текст — для SEO и фолбэк.
+ * 2. При скролле экран «раскрывается» в видео-презентацию на весь экран
+ *    (прогресс скролла → CSS-переменная --p, см. HeroScroll).
+ */
+export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
+  const t = getDictionary(locale);
+  const Heading = isH1 ? "h1" : "h2";
+
+  return (
+    <section
+      id="home"
+      data-section="home"
+      aria-labelledby="home-title"
+      className="section section--home hero"
+    >
+      <div className="hero__sticky">
+        <div className="hero__video">
+          <video
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={site.showreel.poster}
+            aria-label={t.hero.videoLabel}
+          >
+            <source src={site.showreel.src} type="video/mp4" />
+          </video>
+        </div>
+
+        <div className="hero__text">
+          <p className="hero__manifesto">
+            {t.hero.lines.map((line, i) => (
+              <span key={i} className="hero__line" style={{ "--i": i } as React.CSSProperties}>
+                <span className="hero__line-inner">
+                  {line.map((part, j) =>
+                    typeof part === "string" ? (
+                      part
+                    ) : (
+                      <span key={j} className="hero__accent">
+                        {part.accent}
+                      </span>
+                    ),
+                  )}
+                </span>
+                {/* пробел между строками — чтобы в HTML слова не слипались (SEO, скринридеры) */}{" "}
+              </span>
+            ))}
+          </p>
+          <HeroWarp lines={t.hero.lines} locale={locale} />
+        </div>
+
+        <div className="hero__bottom">
+          <Heading id="home-title" className="hero__title">
+            {t.sections.home.heading}
+          </Heading>
+          <span className="hero__hint" aria-hidden="true">
+            {t.hero.scrollHint} <span className="hero__arrow">↓</span>
+          </span>
+        </div>
+      </div>
+      <HeroScroll />
+    </section>
+  );
+}
