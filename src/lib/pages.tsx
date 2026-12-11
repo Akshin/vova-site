@@ -71,10 +71,23 @@ export function casePage(locale: Locale) {
               {c.year ? ` · ${c.year}` : ""}
             </p>
             <h1 className="case__title">{c.title}</h1>
-            {c.roles && <p className="case__meta">{c.roles[locale].join(" / ")}</p>}
+            <p className="case__meta">{c.roles[locale].join(" · ")}</p>
           </header>
-          <CasePlayer src={c.audio} name={`${c.artist} — ${c.title}`} labels={t.ui} />
-          {/* TODO: видео, история кейса, кредиты */}
+          {c.video?.type === "youtube" && (
+            <div className="case__video">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${c.video.id}`}
+                title={`${c.artist} — ${c.title}`}
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          )}
+          {(c.audio || c.audioSoon) && (
+            <CasePlayer src={c.audio} name={`${c.artist} — ${c.title}`} labels={t.ui} />
+          )}
+          {/* TODO: история кейса, кредиты */}
         </article>
       </main>
     );

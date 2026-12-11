@@ -1,8 +1,8 @@
 /**
  * Кейсы. Каждый кейс получает страницы /work/<slug>/ и /en/work/<slug>/ (пребилдятся).
- * Языкозависимые поля задаются как { ru, en }.
- * `audio` — путь от public/; без него плеер пишет «Audio coming soon».
- * TODO: год, роли и описания.
+ * Языкозависимые поля задаются как { ru, en }. Годы не указываем, пока не известны.
+ * `audio` — путь от public/; `audioSoon` — показать «Audio coming soon» вместо плеера.
+ * `video` — YouTube-ролик на странице кейса.
  */
 import type { Localized } from "@/i18n/config";
 
@@ -13,34 +13,91 @@ export type CaseVideo =
 
 export type Case = {
   slug: string;
+  /** Группа в списке работ */
+  group: "artists" | "picture";
   title: string;
   artist: string;
   year?: number;
-  roles?: Localized<string[]>;
-  summary: Localized<string>;
+  roles: Localized<string[]>;
+  /** Описание для meta; без него собирается из артиста, названия и ролей */
+  summary?: Localized<string>;
   video?: CaseVideo;
   cover?: string;
   audio?: string;
+  audioSoon?: boolean;
 };
 
 export const cases: Case[] = [
   {
-    slug: "maraa-jc",
-    title: "J.C",
+    slug: "maraa-again",
+    group: "artists",
     artist: "maraa",
-    summary: { ru: "maraa — «J.C». Послушать трек.", en: "maraa — “J.C”. Listen to the track." },
+    title: "Again",
+    roles: { en: ["Piano"], ru: ["Фортепиано"] },
+  },
+  {
+    slug: "vaarka-unreleased-live",
+    group: "artists",
+    artist: "vaarka",
+    title: "Unreleased (Live)",
+    roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
+  },
+  {
+    slug: "katya-panterrra-tam-daleko",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Там далеко (Live)",
+    roles: {
+      en: ["Music", "Vocal arrangement", "Mixing", "Backing vocals"],
+      ru: ["Музыка", "Вокальная аранжировка", "Сведение", "Бэк-вокал"],
+    },
+    video: { type: "youtube", id: "dnRFk5Kgzxg" },
+  },
+  {
+    slug: "katya-panterrra-russkaya-pechal",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Русская печаль (Live)",
+    roles: {
+      en: ["Music", "Vocal arrangement", "Acoustic guitar", "Mixing", "Backing vocals"],
+      ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
+    },
+    video: { type: "youtube", id: "-qf8_S0GaBs" },
+  },
+  {
+    slug: "maraa-jc",
+    group: "artists",
+    artist: "maraa",
+    title: "J.C",
+    roles: {
+      en: ["Production", "Mixing", "Mastering"],
+      ru: ["Продакшн", "Сведение", "Мастеринг"],
+    },
     audio: "/audio/maraa-jc-harder.mp3",
   },
   {
     slug: "hyde-kawin-cage-of-my-mind",
-    title: "Cage of My Mind",
+    group: "artists",
     artist: "Hyde Kawin",
-    summary: {
-      ru: "Hyde Kawin — «Cage of My Mind». Послушать трек.",
-      en: "Hyde Kawin — “Cage of My Mind”. Listen to the track.",
+    title: "Cage of My Mind",
+    roles: {
+      en: ["Production", "Vocal production", "Mixing", "Mastering"],
+      ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
     },
     audio: "/audio/hyde-kawin-cage-of-my-mind.mp3",
+  },
+  {
+    slug: "indie-game-pitch-trailer-score",
+    group: "picture",
+    artist: "Indie game",
+    title: "Pitch Trailer Score",
+    roles: { en: ["Original score", "Mixing"], ru: ["Оригинальная музыка", "Сведение"] },
+    audioSoon: true,
   },
 ];
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
+
+/** «Артист — Название. Роль · Роль» — описание кейса для meta и schema.org. */
+export const caseSummary = (c: Case, locale: keyof Localized<unknown>) =>
+  c.summary?.[locale] ?? `${c.artist} — ${c.title}. ${c.roles[locale].join(" · ")}`;

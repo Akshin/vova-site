@@ -1,4 +1,4 @@
-# Vova — Music Creator / Producer
+# Winnerstorm — вокальный продюсер
 
 Одностраничник на Next.js (App Router) со **статическим экспортом**: все роуты пребилдятся в HTML при `next build`, SSR и сервер не нужны.
 

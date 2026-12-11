@@ -31,7 +31,7 @@ export function GET() {
             {site.name.toUpperCase()}
           </div>
           <div style={{ fontSize: 40, letterSpacing: 6, marginTop: 24, opacity: 0.7 }}>
-            MUSIC CREATOR / PRODUCER
+            VOCAL PRODUCER
           </div>
         </div>
       </div>

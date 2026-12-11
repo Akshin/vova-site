@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { absoluteUrl, sameAs, site } from "@/config/site";
 import { getSection, type SectionId } from "@/config/sections";
-import type { Case } from "@/config/cases";
+import { caseSummary, type Case } from "@/config/cases";
 import {
   languageAlternates,
   localeInfo,
@@ -18,7 +18,7 @@ export const ogImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: `${site.name} — Music Creator / Producer`,
+  alt: `${site.name} — Vocal producer`,
 };
 
 export const siteViewport: Viewport = {
@@ -64,7 +64,7 @@ type PageSeo = {
   /** Путь без языкового префикса, например "/work/" */
   path: string;
   keywords?: string[];
-  /** Заголовок без суффикса « | Vova» (для главной) */
+  /** Заголовок без суффикса « | Winnerstorm» (для главной) */
   absoluteTitle?: boolean;
   ogType?: "website" | "profile" | "article";
 };
@@ -124,9 +124,9 @@ export function caseMetadata(locale: Locale, c: Case): Metadata {
   return pageMetadata({
     locale,
     title: `${c.artist} — ${c.title}`,
-    description: c.summary[locale],
+    description: caseSummary(c, locale),
     path: `/work/${c.slug}/`,
-    keywords: [c.artist, c.title, ...(c.roles?.[locale] ?? [])],
+    keywords: [c.artist, c.title, ...c.roles[locale]],
     ogType: "article",
   });
 }
@@ -172,7 +172,7 @@ export function siteJsonLd(locale: Locale) {
         email: site.email ? `mailto:${site.email}` : undefined,
         sameAs: sameAs.length ? sameAs : undefined,
         address,
-        knowsAbout: ["Music production", "Songwriting", "Arrangement", "Vocal production", "Vocal coaching"],
+        knowsAbout: ["Vocal production", "Vocal recording", "Mixing and mastering", "Music for picture"],
       },
       {
         "@type": "ProfessionalService",
@@ -211,7 +211,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
 
 /** Кейс как творческая работа (+ видео, если есть). */
 export function caseJsonLd(locale: Locale, c: Case) {
-  const summary = c.summary[locale];
+  const summary = caseSummary(c, locale);
   const video =
     c.video?.type === "youtube"
       ? {

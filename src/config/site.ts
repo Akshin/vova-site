@@ -1,20 +1,20 @@
 /**
  * Данные бренда, не зависящие от языка.
  * Тексты, описания и keywords на каждом языке — в src/i18n/dictionaries.ts.
- * TODO: заменить плейсхолдеры (домен, полное имя, соцсети, город) на реальные данные.
+ * TODO: заменить плейсхолдер домена на боевой.
  */
 
 export const site = {
   // Боевой домен. Можно переопределить через NEXT_PUBLIC_SITE_URL при сборке.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://vova.example").replace(/\/$/, ""),
 
-  name: "Vova", // TODO: имя / сценический псевдоним
-  fullName: "Vova", // TODO: имя и фамилия для schema.org
+  name: "Winnerstorm", // сценический псевдоним
+  fullName: "Vova", // для schema.org: Person.name (псевдоним — alternateName)
 
   // TODO: реальные ссылки. Пустые значения не попадают в разметку.
-  email: "",
+  email: "winnerstorm@icloud.com",
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/winnerstormtheproducer/",
     youtube: "",
     telegram: "",
     spotify: "",
@@ -24,7 +24,7 @@ export const site = {
 
   // Город / регион для локального SEO (schema.org address). TODO.
   address: {
-    locality: "",
+    locality: "Tbilisi",
     country: "",
   },
 

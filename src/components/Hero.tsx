@@ -58,6 +58,8 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
           <HeroWarp lines={t.hero.lines} locale={locale} />
         </div>
 
+        <p className="hero__sub">{t.hero.sub}</p>
+
         <div className="hero__bottom">
           <Heading id="home-title" className="hero__title">
             {t.sections.home.heading}
