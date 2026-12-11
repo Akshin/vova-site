@@ -9,6 +9,7 @@ import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { breadcrumbJsonLd, caseJsonLd, caseMetadata, sectionMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { CasePlayer } from "@/components/CasePlayer";
 import { OnePage } from "@/components/OnePage";
 
 type SlugParams = { params: Promise<{ slug: string }> };
@@ -66,11 +67,13 @@ export function casePage(locale: Locale) {
         <article>
           <header>
             <p className="case__meta">
-              {c.artist} · {c.year}
+              {c.artist}
+              {c.year ? ` · ${c.year}` : ""}
             </p>
             <h1 className="case__title">{c.title}</h1>
-            <p className="case__meta">{c.roles[locale].join(" / ")}</p>
+            {c.roles && <p className="case__meta">{c.roles[locale].join(" / ")}</p>}
           </header>
+          <CasePlayer src={c.audio} name={`${c.artist} — ${c.title}`} labels={t.ui} />
           {/* TODO: видео, история кейса, кредиты */}
         </article>
       </main>

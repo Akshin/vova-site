@@ -40,6 +40,10 @@ export type Dictionary = {
     switchLanguage: string;
     breadcrumbHome: string;
     breadcrumbWork: string;
+    play: string;
+    pause: string;
+    audioSoon: string;
+    seek: string;
   };
 };
 
@@ -141,6 +145,10 @@ const ru: Dictionary = {
     switchLanguage: "Switch to English",
     breadcrumbHome: "Главная",
     breadcrumbWork: "Кейсы",
+    play: "Слушать",
+    pause: "Пауза",
+    audioSoon: "Аудио скоро появится",
+    seek: "Перемотка",
   },
 };
 
@@ -243,6 +251,10 @@ const en: Dictionary = {
     switchLanguage: "Перейти на русский",
     breadcrumbHome: "Home",
     breadcrumbWork: "Work",
+    play: "Play",
+    pause: "Pause",
+    audioSoon: "Audio coming soon",
+    seek: "Seek",
   },
 };
 

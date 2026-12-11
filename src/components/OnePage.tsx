@@ -4,13 +4,14 @@ import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { ScrollSync } from "./ScrollSync";
 import { Hero } from "./Hero";
+import { WorkList } from "./WorkList";
 
 /**
  * Вся одностраничная раскладка. Рендерится на каждом роуте секции;
  * `active` определяет, к какой секции прокрутить и чей заголовок станет <h1>
  * (у каждого роута свой уникальный h1 + title + description).
  *
- * Секции пока пустые — контент добавим позже.
+ * Кроме списка работ, секции пока пустые — контент добавим позже.
  */
 export function OnePage({ locale, active }: { locale: Locale; active: SectionId }) {
   const t = getDictionary(locale);
@@ -36,7 +37,7 @@ export function OnePage({ locale, active }: { locale: Locale; active: SectionId 
             <Heading id={`${s.id}-title`} className="section__title">
               {t.sections[s.id].heading}
             </Heading>
-            {/* TODO: контент секции */}
+            {s.id === "work" ? <WorkList locale={locale} /> : null /* TODO: контент секций */}
           </section>
         );
       })}

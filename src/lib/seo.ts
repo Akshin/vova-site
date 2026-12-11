@@ -126,7 +126,7 @@ export function caseMetadata(locale: Locale, c: Case): Metadata {
     title: `${c.artist} — ${c.title}`,
     description: c.summary[locale],
     path: `/work/${c.slug}/`,
-    keywords: [c.artist, c.title, ...c.roles[locale]],
+    keywords: [c.artist, c.title, ...(c.roles?.[locale] ?? [])],
     ogType: "article",
   });
 }
@@ -230,7 +230,7 @@ export function caseJsonLd(locale: Locale, c: Case) {
     description: summary,
     inLanguage: localeInfo[locale].lang,
     url: absoluteUrl(localizePath(locale, `/work/${c.slug}/`)),
-    dateCreated: String(c.year),
+    dateCreated: c.year ? String(c.year) : undefined,
     creator: { "@id": personId },
     video,
   };
