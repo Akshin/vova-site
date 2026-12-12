@@ -36,6 +36,7 @@ npm run bits -- @react-bits/SplitText-TS-CSS --dry-run  # посмотреть, 
 | Список языков, какой основной, префиксы URL | `src/i18n/config.ts` |
 | Секции: URL и приоритет в sitemap | `src/config/sections.ts` |
 | Кейсы (тексты как `{ ru, en }`) | `src/config/cases.ts` |
+| Карусель работ: порядок, обложки (`public/covers/`, квадрат) и клипы (`public/audio/`) | `src/config/cases.ts`; движок и шейдеры — `src/components/work-carousel/` |
 | Разметка страниц (файлы роутов — тонкие обёртки над ней) | `src/lib/pages.tsx` |
 | Первый экран: манифест (текст — `hero.lines` в словаре) → видео при скролле | `src/components/Hero.tsx`, `HeroScroll.tsx`, стили `.hero*` в `globals.css` |
 | WebGL-появление манифеста (React Bits Warp Text, настройки из демо) | `src/components/HeroWarp.tsx` (настройки эффекта), `src/components/bits/WarpText.tsx` (правки помечены `vova:`) |

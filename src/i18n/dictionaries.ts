@@ -69,6 +69,10 @@ export type Dictionary = {
     pause: string;
     audioSoon: string;
     seek: string;
+    watchVideo: string;
+    previous: string;
+    next: string;
+    carousel: string;
   };
 };
 
@@ -242,6 +246,10 @@ const ru: Dictionary = {
     pause: "Пауза",
     audioSoon: "Аудио скоро появится",
     seek: "Перемотка",
+    watchVideo: "Смотреть видео",
+    previous: "Предыдущая работа",
+    next: "Следующая работа",
+    carousel: "Карусель работ, листать стрелками",
   },
 };
 
@@ -419,6 +427,10 @@ const en: Dictionary = {
     pause: "Pause",
     audioSoon: "Audio coming soon",
     seek: "Seek",
+    watchVideo: "Watch video",
+    previous: "Previous work",
+    next: "Next work",
+    carousel: "Work carousel, use arrow keys",
   },
 };
 

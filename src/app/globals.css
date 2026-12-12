@@ -475,6 +475,15 @@ img, video, iframe, svg {
   gap: 32px;
   margin-top: 40px;
 }
+/* Список работ ссылками — для поиска и скринридеров; с клавиатуры становится видимым */
+.works__index:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .works__group-title,
 .card__title {
   margin-bottom: 8px;

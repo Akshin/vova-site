@@ -2,6 +2,7 @@
  * Кейсы. Каждый кейс получает страницы /work/<slug>/ и /en/work/<slug>/ (пребилдятся).
  * Языкозависимые поля задаются как { ru, en }. Годы не указываем, пока не известны.
  * `audio` — путь от public/; `audioSoon` — показать «Audio coming soon» вместо плеера.
+ * Порядок в массиве — порядок в карусели.
  * `video` — YouTube-ролик на странице кейса.
  */
 import type { Localized } from "@/i18n/config";
@@ -22,48 +23,13 @@ export type Case = {
   /** Описание для meta; без него собирается из артиста, названия и ролей */
   summary?: Localized<string>;
   video?: CaseVideo;
+  /** Квадратная обложка для карусели (путь от public/); без неё — сгенерированный свет */
   cover?: string;
   audio?: string;
   audioSoon?: boolean;
 };
 
 export const cases: Case[] = [
-  {
-    slug: "maraa-again",
-    group: "artists",
-    artist: "maraa",
-    title: "Again",
-    roles: { en: ["Piano"], ru: ["Фортепиано"] },
-  },
-  {
-    slug: "vaarka-unreleased-live",
-    group: "artists",
-    artist: "vaarka",
-    title: "Unreleased (Live)",
-    roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
-  },
-  {
-    slug: "katya-panterrra-tam-daleko",
-    group: "artists",
-    artist: "Катя Panterrra",
-    title: "Там далеко (Live)",
-    roles: {
-      en: ["Music", "Vocal arrangement", "Mixing", "Backing vocals"],
-      ru: ["Музыка", "Вокальная аранжировка", "Сведение", "Бэк-вокал"],
-    },
-    video: { type: "youtube", id: "dnRFk5Kgzxg" },
-  },
-  {
-    slug: "katya-panterrra-russkaya-pechal",
-    group: "artists",
-    artist: "Катя Panterrra",
-    title: "Русская печаль (Live)",
-    roles: {
-      en: ["Music", "Vocal arrangement", "Acoustic guitar", "Mixing", "Backing vocals"],
-      ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
-    },
-    video: { type: "youtube", id: "-qf8_S0GaBs" },
-  },
   {
     slug: "maraa-jc",
     group: "artists",
@@ -74,6 +40,7 @@ export const cases: Case[] = [
       ru: ["Продакшн", "Сведение", "Мастеринг"],
     },
     audio: "/audio/maraa-jc-harder.mp3",
+    cover: "/covers/maraa-jc.jpg",
   },
   {
     slug: "hyde-kawin-cage-of-my-mind",
@@ -85,6 +52,28 @@ export const cases: Case[] = [
       ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
     },
     audio: "/audio/hyde-kawin-cage-of-my-mind.mp3",
+    cover: "/covers/hyde-kawin-cage-of-my-mind.jpg",
+  },
+  {
+    slug: "katya-panterrra-russkaya-pechal",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Русская печаль (Live)",
+    roles: {
+      en: ["Music", "Vocal arrangement", "Acoustic guitar", "Mixing", "Backing vocals"],
+      ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
+    },
+    video: { type: "youtube", id: "-qf8_S0GaBs" },
+    cover: "/covers/katya-panterrra-russkaya-pechal.jpg",
+  },
+  {
+    slug: "maraa-hypno",
+    group: "artists",
+    artist: "maraa",
+    title: "Hypno",
+    roles: { en: ["Production"], ru: ["Продакшн"] },
+    audio: "/audio/maraa-hypno-chorus.mp3",
+    cover: "/covers/maraa-hypno.jpg",
   },
   {
     slug: "indie-game-pitch-trailer-score",
@@ -93,6 +82,43 @@ export const cases: Case[] = [
     title: "Pitch Trailer Score",
     roles: { en: ["Original score", "Mixing"], ru: ["Оригинальная музыка", "Сведение"] },
     audioSoon: true,
+  },
+  {
+    slug: "maraa-tight",
+    group: "artists",
+    artist: "maraa",
+    title: "Tight",
+    roles: { en: ["Production"], ru: ["Продакшн"] },
+    audio: "/audio/maraa-tight-chorus.mp3",
+    cover: "/covers/maraa-tight.jpg",
+  },
+  {
+    slug: "katya-panterrra-tam-daleko",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Там далеко (Live)",
+    roles: {
+      en: ["Music", "Vocal arrangement", "Mixing", "Backing vocals"],
+      ru: ["Музыка", "Вокальная аранжировка", "Сведение", "Бэк-вокал"],
+    },
+    video: { type: "youtube", id: "dnRFk5Kgzxg" },
+    cover: "/covers/katya-panterrra-tam-daleko.jpg",
+  },
+  {
+    slug: "maraa-again",
+    group: "artists",
+    artist: "maraa",
+    title: "Again",
+    roles: { en: ["Piano"], ru: ["Фортепиано"] },
+    cover: "/covers/maraa-again.jpg",
+  },
+  {
+    slug: "vaarka-unreleased-live",
+    group: "artists",
+    artist: "vaarka",
+    title: "Unreleased (Live)",
+    roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
+    cover: "/covers/vaarka-unreleased-live.jpg",
   },
 ];
 
